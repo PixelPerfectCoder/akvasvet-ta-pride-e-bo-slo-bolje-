@@ -332,42 +332,11 @@
         }
 
         function normalizeImages(row) {
-            const list = [];
+            const urls = [row.image, row.image_2, row.image_3, row.image_4]
+                .filter(u => typeof u === 'string' && u.trim() !== '')
+                .map(u => u.trim());
 
-            const pushUrl = (val) => {
-                if (!val) return;
-                if (Array.isArray(val)) {
-                    val.forEach(pushUrl);
-                    return;
-                }
-                if (typeof val === 'string') {
-                    const trimmed = val.trim();
-                    if (!trimmed) return;
-                    if ((trimmed.startsWith('[') && trimmed.endsWith(']')) || (trimmed.startsWith('{') && trimmed.endsWith('}'))) {
-                        try {
-                            const parsed = JSON.parse(trimmed);
-                            pushUrl(parsed);
-                            return;
-                        } catch (_) {
-                            // Če ni veljaven JSON, obravnavaj kot navaden niz
-                        }
-                    }
-                    if (trimmed.includes(',')) {
-                        trimmed.split(',').forEach(part => pushUrl(part));
-                        return;
-                    }
-                    list.push(trimmed);
-                }
-            };
-
-            pushUrl(row.images);
-            pushUrl(row.slike);
-            pushUrl(row.image);
-            pushUrl(row.image_url);
-            pushUrl(row.img);
-            pushUrl(row.slika);
-
-            const unique = [...new Set(list)];
+            const unique = [...new Set(urls)];
             return unique.length > 0 ? unique : [FALLBACK_IMAGE];
         }
 
