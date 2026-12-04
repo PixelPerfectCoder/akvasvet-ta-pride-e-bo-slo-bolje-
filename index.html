@@ -356,14 +356,10 @@
         function normalizeImages(row) {
             const sources = [
                 row.image,
-                row.image_url,
-                row.img,
-                row.slika,
                 row.image_2,
                 row.image_3,
                 row.image_4,
-                row.images,
-                row.gallery
+                row.images
             ];
             const urls = sources.flatMap(src => extractUrlsFromValue(src));
             const unique = [...new Set(urls)];
