@@ -332,9 +332,18 @@
         }
 
         function normalizeImages(row) {
-            const urls = [row.image, row.image_2, row.image_3, row.image_4]
-                .filter(u => typeof u === 'string' && u.trim() !== '')
-                .map(u => u.trim());
+            const rawValues = [row.image, row.image_2, row.image_3, row.image_4];
+            const urls = [];
+
+            for (const val of rawValues) {
+                if (typeof val !== 'string') continue;
+                const cleaned = val.trim();
+                if (!cleaned) continue;
+
+                // Če sta v eni celici pomotoma dva https:// URL-ja zlepljena skupaj, ju ločimo
+                const parts = cleaned.split(/(?=https?:\/\/)/i).map(s => s.trim()).filter(Boolean);
+                urls.push(...parts);
+            }
 
             const unique = [...new Set(urls)];
             return unique.length > 0 ? unique : [FALLBACK_IMAGE];
