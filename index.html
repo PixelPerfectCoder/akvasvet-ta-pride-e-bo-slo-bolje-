@@ -55,7 +55,7 @@
             </div>
 
             <!-- Desktop Cart Button -->
-            <button onclick="toggleCartModal()" class="hidden md:flex relative bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white px-5 py-2.5 rounded-xl font-semibold items-center space-x-2 shadow-md transition duration-150">
+            <button type="button" onclick="toggleCartModal()" class="hidden md:flex relative bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white px-5 py-2.5 rounded-xl font-semibold items-center space-x-2 shadow-md transition duration-150">
                 <i class="fa-solid fa-cart-shopping"></i>
                 <span>Košarica</span>
                 <span id="cart-count-badge-desktop" class="bg-amber-400 text-slate-900 text-xs font-black px-2.5 py-0.5 rounded-full ml-1">0</span>
@@ -91,14 +91,14 @@
             <div class="flex flex-col sm:flex-row gap-3 items-center justify-between bg-white p-3 sm:p-4 rounded-2xl shadow-sm border border-slate-200">
                 <div class="relative w-full sm:w-72">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                    <input 
-                        type="text" 
-                        id="search-input" 
-                        oninput="handleSearchAndSort()" 
-                        placeholder="Išči ribice, rastline, opremo..." 
+                    <input
+                        type="text"
+                        id="search-input"
+                        oninput="handleSearchAndSort()"
+                        placeholder="Išči ribice, rastline, opremo..."
                         class="w-full pl-9 pr-8 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-teal-500 focus:bg-white focus:outline-none transition"
                     >
-                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
+                    <button type="button" id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
@@ -153,7 +153,7 @@
                 <span id="mobile-cart-total" class="font-black text-base text-teal-800 leading-tight">0.00 €</span>
             </div>
         </div>
-        <button onclick="toggleCartModal()" class="bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white px-5 py-2.5 rounded-xl font-bold text-xs flex items-center space-x-2 shadow-md">
+        <button type="button" onclick="toggleCartModal()" class="bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white px-5 py-2.5 rounded-xl font-bold text-xs flex items-center space-x-2 shadow-md">
             <span>Odpri košarico</span>
             <i class="fa-solid fa-chevron-right text-[10px]"></i>
         </button>
@@ -166,7 +166,7 @@
                 <span id="modal-category" class="text-xs font-black text-teal-700 uppercase tracking-wider bg-teal-50 px-3 py-1 rounded-md border border-teal-100"></span>
                 <h2 id="modal-title-header" class="text-lg font-extrabold text-slate-800 truncate max-w-md hidden sm:block"></h2>
             </div>
-            <button onclick="closeProductModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-2 shadow-sm">
+            <button type="button" onclick="closeProductModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-2 shadow-sm">
                 <span>Zapri</span>
                 <i class="fa-solid fa-xmark text-sm"></i>
             </button>
@@ -175,18 +175,29 @@
         <div class="max-w-6xl mx-auto w-full p-6 sm:p-10 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-7 flex flex-col space-y-4">
                 <div class="bg-slate-200 rounded-3xl overflow-hidden relative shadow-lg aspect-4/3 flex items-center justify-center border border-slate-300">
-                    <img id="modal-img" src="" alt="Izdelek" class="w-full h-full object-cover">
+                    <img id="modal-img" src="" alt="Izdelek" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=FALLBACK_IMAGE;">
                     <div id="modal-stock-badge" class="absolute top-4 left-4"></div>
+                    <button type="button" id="modal-prev-btn" onclick="stepModalImage(-1)" class="hidden absolute left-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-slate-800 w-10 h-10 rounded-full shadow-md flex items-center justify-center transition" aria-label="Prejšnja slika">
+                        <i class="fa-solid fa-chevron-left text-sm"></i>
+                    </button>
+                    <button type="button" id="modal-next-btn" onclick="stepModalImage(1)" class="hidden absolute right-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-slate-800 w-10 h-10 rounded-full shadow-md flex items-center justify-center transition" aria-label="Naslednja slika">
+                        <i class="fa-solid fa-chevron-right text-sm"></i>
+                    </button>
                 </div>
+                <div id="modal-thumbnails" class="flex flex-wrap gap-2.5"></div>
             </div>
 
             <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-200 flex flex-col justify-between space-y-6">
                 <div>
                     <h1 id="modal-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight"></h1>
+                    <div id="modal-promo" class="hidden mt-3 bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold px-3 py-2 rounded-xl"></div>
                     <div class="mt-4 pt-4 border-t border-slate-100 flex items-baseline justify-between">
                         <div>
                             <span class="block text-xs text-slate-400 font-bold uppercase">Cena na kos</span>
-                            <span id="modal-price" class="text-3xl sm:text-4xl font-black text-teal-800"></span>
+                            <div class="flex items-baseline space-x-2">
+                                <span id="modal-price" class="text-3xl sm:text-4xl font-black text-teal-800"></span>
+                                <span id="modal-old-price" class="hidden text-base text-slate-400 line-through font-semibold"></span>
+                            </div>
                         </div>
                     </div>
                     <div class="mt-6 pt-6 border-t border-slate-100">
@@ -198,11 +209,11 @@
                 <div class="pt-6 border-t border-slate-100 space-y-4">
                     <div class="flex items-center space-x-3">
                         <div class="flex items-center border border-slate-300 rounded-xl overflow-hidden bg-slate-50">
-                            <button onclick="changeModalQty(-1)" class="px-4 py-3 text-slate-700 hover:bg-slate-200 font-black text-lg">-</button>
+                            <button type="button" onclick="changeModalQty(-1)" class="px-4 py-3 text-slate-700 hover:bg-slate-200 font-black text-lg">-</button>
                             <span id="modal-qty" class="px-4 py-3 text-base font-bold text-slate-800 w-12 text-center">1</span>
-                            <button onclick="changeModalQty(1)" class="px-4 py-3 text-slate-700 hover:bg-slate-200 font-black text-lg">+</button>
+                            <button type="button" onclick="changeModalQty(1)" class="px-4 py-3 text-slate-700 hover:bg-slate-200 font-black text-lg">+</button>
                         </div>
-                        <button id="modal-add-btn" class="flex-grow bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white py-3.5 px-6 rounded-xl text-base font-extrabold transition shadow-lg flex items-center justify-center space-x-2">
+                        <button type="button" id="modal-add-btn" class="flex-grow bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white py-3.5 px-6 rounded-xl text-base font-extrabold transition shadow-lg flex items-center justify-center space-x-2">
                             <i class="fa-solid fa-cart-plus"></i>
                             <span>Dodaj v košarico</span>
                         </button>
@@ -223,7 +234,7 @@
                         <span class="text-[11px] text-slate-400">Pregled naročila</span>
                     </div>
                 </div>
-                <button onclick="toggleCartModal()" class="text-slate-400 hover:text-white text-xl transition">
+                <button type="button" onclick="toggleCartModal()" class="text-slate-400 hover:text-white text-xl transition">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -265,7 +276,7 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
-        const SUPABASE_URL = "https://wagfezozagdbktyzljcz.supabase.co";
+        const SUPABASE_URL = "https://wqjpdtxaclcciiytyxjc.supabase.co";
         const SUPABASE_ANON_KEY = "sb_publishable_hZhjiJvCWpgsdBUpUXQzlA_V1R_OO1S";
         const WEB3FORMS_KEY = "59254fb0-9372-4565-a64b-a51ed72ed00e";
         const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=600&auto=format&fit=crop&q=80";
@@ -284,6 +295,8 @@
         let activeCategory = 'vse';
         let currentModalProductId = null;
         let currentModalQty = 1;
+        let currentModalImages = [];
+        let currentModalImageIdx = 0;
 
         let searchQuery = '';
         let sortBy = 'default';
@@ -309,12 +322,53 @@
         window.onload = function() {
             updateCartBadge();
             renderCategories();
+            renderCart();
             fetchProductsFromSupabase();
         };
 
         function formatPrice(val) {
             const num = parseFloat(val) || 0;
             return num.toFixed(2) + ' €';
+        }
+
+        function normalizeImages(row) {
+            const list = [];
+
+            const pushUrl = (val) => {
+                if (!val) return;
+                if (Array.isArray(val)) {
+                    val.forEach(pushUrl);
+                    return;
+                }
+                if (typeof val === 'string') {
+                    const trimmed = val.trim();
+                    if (!trimmed) return;
+                    if ((trimmed.startsWith('[') && trimmed.endsWith(']')) || (trimmed.startsWith('{') && trimmed.endsWith('}'))) {
+                        try {
+                            const parsed = JSON.parse(trimmed);
+                            pushUrl(parsed);
+                            return;
+                        } catch (_) {
+                            // Če ni veljaven JSON, obravnavaj kot navaden niz
+                        }
+                    }
+                    if (trimmed.includes(',')) {
+                        trimmed.split(',').forEach(part => pushUrl(part));
+                        return;
+                    }
+                    list.push(trimmed);
+                }
+            };
+
+            pushUrl(row.images);
+            pushUrl(row.slike);
+            pushUrl(row.image);
+            pushUrl(row.image_url);
+            pushUrl(row.img);
+            pushUrl(row.slika);
+
+            const unique = [...new Set(list)];
+            return unique.length > 0 ? unique : [FALLBACK_IMAGE];
         }
 
         function showToast(message, type = 'success') {
@@ -362,20 +416,25 @@
                             else if (p.zaloga !== undefined && p.zaloga !== null) qtyVal = parseInt(p.zaloga);
                             else if (p.stock !== undefined && p.stock !== null) qtyVal = parseInt(p.stock);
 
-                            let imgVal = p.image || p.image_url || p.img || p.slika;
-                            if (!imgVal || typeof imgVal !== 'string' || imgVal.trim() === '') {
-                                imgVal = FALLBACK_IMAGE;
-                            }
+                            const imgs = normalizeImages(p);
+                            const rawName = (p.name || p.naziv || p.title || 'Neimenovan izdelek').toString().trim();
+                            const rawCategory = (p.category || p.kategorija || 'ostalo').toString().toLowerCase().trim();
+                            const rawDesc = (p.desc || p.description || p.opis || 'Za ta izdelek trenutno ni dodatnega opisa.').toString().trim();
+                            const oldPriceNum = p.old_price !== undefined && p.old_price !== null && p.old_price !== '' ? parseFloat(p.old_price) : null;
+                            const promoText = p.promo_text ? p.promo_text.toString().trim() : '';
 
                             return {
                                 id: p.id,
-                                name: p.name || p.naziv || p.title || 'Neimenovan izdelek',
-                                category: (p.category || p.kategorija || 'ostalo').toLowerCase().trim(),
+                                name: rawName,
+                                category: rawCategory,
                                 price: parseFloat(p.price || p.cena || 0),
-                                quantity: qtyVal,
+                                oldPrice: oldPriceNum && !Number.isNaN(oldPriceNum) ? oldPriceNum : null,
+                                promoText: promoText,
+                                quantity: Number.isNaN(qtyVal) ? 0 : qtyVal,
                                 views: parseInt(p.views || 0),
-                                desc: p.desc || p.description || p.opis || 'Za ta izdelek trenutno ni dodatnega opisa.',
-                                image: imgVal,
+                                desc: rawDesc,
+                                images: imgs,
+                                image: imgs[0],
                                 active: p.active !== false
                             };
                         });
@@ -392,16 +451,22 @@
         }
 
         function getDefaultProducts() {
+            const imgs = [
+                "https://wqjpdtxaclcciiytyxjc.supabase.co/storage/v1/object/public/akvarjskisvet.si/akvarijska-riba-navadni-rogotec-ancistrus-ancistrus-sp-slika-54491736.jpg"
+            ];
             return [
-                { 
-                    id: 1, 
-                    name: "Sterbijo cory (Corydoras sterbai)", 
-                    category: "ribice", 
-                    price: 4.50, 
-                    quantity: 15, 
-                    views: 12, 
-                    desc: "Sterbijo cory je izjemno priljubljen in miroljuben oklepni somič z značilnim vzorcem pik in oranžnimi prsnimi plavutmi. Je marljiv čistilec dna, ki rad brska po pesku in se najbolje počuti v manjši skupini.\n\nTemperatura vode: 22 °C – 26 °C\npH vrednost: 6.0 – 7.5\nVelikost: do 6 cm", 
-                    image: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=800&auto=format&fit=crop&q=80",
+                {
+                    id: 6,
+                    name: "Ancistrus",
+                    category: "ribice",
+                    price: 3.50,
+                    oldPrice: null,
+                    promoText: "",
+                    quantity: 10,
+                    views: 1,
+                    desc: "Cistilec alg.",
+                    images: imgs,
+                    image: imgs[0],
                     active: true
                 }
             ];
@@ -432,9 +497,9 @@
             container.innerHTML = FIXED_CATEGORIES.map(cat => {
                 const isActive = activeCategory === cat.id;
                 return `
-                    <button onclick="filterCategory('${cat.id}')" class="px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm border ${
-                        isActive 
-                            ? 'bg-teal-700 text-white border-teal-700 shadow-md scale-105' 
+                    <button type="button" onclick="filterCategory('${cat.id}')" class="px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm border ${
+                        isActive
+                            ? 'bg-teal-700 text-white border-teal-700 shadow-md scale-105'
                             : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
                     }">
                         ${cat.label}
@@ -484,13 +549,13 @@
             if (!container) return;
 
             let filtered = (activeCategory === 'vse')
-                ? [...products] 
+                ? [...products]
                 : products.filter(p => p.category === activeCategory);
 
             if (searchQuery && searchQuery.trim() !== '') {
                 const query = searchQuery.toLowerCase().trim();
-                filtered = filtered.filter(p => 
-                    p.name.toLowerCase().includes(query) || 
+                filtered = filtered.filter(p =>
+                    p.name.toLowerCase().includes(query) ||
                     p.desc.toLowerCase().includes(query)
                 );
             }
@@ -541,6 +606,7 @@
             container.innerHTML = filtered.map(p => {
                 const inStock = p.quantity > 0;
                 const isPopular = popularIds.has(p.id);
+                const imgCount = (p.images && p.images.length) || 1;
 
                 return `
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
@@ -548,16 +614,21 @@
                             <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';">
                             <div class="absolute top-3 left-3 flex flex-col space-y-1 items-start">
                                 ${
-                                    inStock 
+                                    inStock
                                         ? `<span class="bg-emerald-500/95 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm"><i class="fa-solid fa-check mr-1"></i> Na zalogi: ${p.quantity}</span>`
                                         : '<span class="bg-rose-500/95 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm"><i class="fa-solid fa-xmark mr-1"></i> Ni na zalogi</span>'
                                 }
                                 ${
-                                    isPopular 
-                                        ? '<span class="bg-amber-500/95 backdrop-blur-md text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-sm"><i class="fa-solid fa-fire mr-1"></i> Priljubljeno</span>' 
+                                    isPopular
+                                        ? '<span class="bg-amber-500/95 backdrop-blur-md text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-sm"><i class="fa-solid fa-fire mr-1"></i> Priljubljeno</span>'
                                         : ''
                                 }
                             </div>
+                            ${
+                                imgCount > 1
+                                    ? `<span class="absolute bottom-3 right-3 bg-slate-900/80 text-white text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-sm"><i class="fa-regular fa-images mr-1"></i>${imgCount}</span>`
+                                    : ''
+                            }
                         </div>
 
                         <div class="p-5 flex flex-col flex-grow justify-between space-y-3">
@@ -573,17 +644,10 @@
                                     <span class="text-lg font-black text-slate-900">${formatPrice(p.price)}</span>
                                 </div>
                                 <div class="flex items-center space-x-1">
-                                    <button onclick="openProductModal(${p.id})" class="p-2 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition" title="Podrobnosti">
+                                    <button type="button" onclick="openProductModal(${p.id})" class="p-2 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition" title="Podrobnosti">
                                         <i class="fa-solid fa-eye"></i>
                                     </button>
-                                    <button 
-                                        onclick="addToCart(${p.id})" 
-                                        ${!inStock ? 'disabled' : ''} 
-                                        class="px-3.5 py-2 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition shadow-sm ${
-                                            inStock 
-                                                ? 'bg-teal-600 hover:bg-teal-700 text-white active:scale-95' 
-                                                : 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                                        }">
+                                    <button type="button" onclick="addToCart(${p.id}, 1)" ${!inStock ? 'disabled' : ''} class="bg-teal-600 hover:bg-teal-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white px-3 py-2 rounded-xl text-xs font-bold transition shadow-sm flex items-center space-x-1">
                                         <i class="fa-solid fa-cart-plus"></i>
                                         <span>Dodaj</span>
                                     </button>
@@ -595,270 +659,272 @@
             }).join('');
         }
 
-        async function openProductModal(id) {
-            const product = products.find(p => p.id == id);
-            if (!product) return;
+        function renderModalGallery() {
+            const imgEl = document.getElementById('modal-img');
+            const prevBtn = document.getElementById('modal-prev-btn');
+            const nextBtn = document.getElementById('modal-next-btn');
+            const thumbsEl = document.getElementById('modal-thumbnails');
 
-            currentModalProductId = product.id;
-            currentModalQty = 1;
+            const imgs = currentModalImages.length > 0 ? currentModalImages : [FALLBACK_IMAGE];
+            currentModalImageIdx = ((currentModalImageIdx % imgs.length) + imgs.length) % imgs.length;
 
-            document.getElementById('modal-img').src = product.image;
-            document.getElementById('modal-title').textContent = product.name;
-            document.getElementById('modal-title-header').textContent = product.name;
-            document.getElementById('modal-category').textContent = product.category;
-            document.getElementById('modal-desc').textContent = product.desc;
-            document.getElementById('modal-price').textContent = formatPrice(product.price);
-            document.getElementById('modal-qty').textContent = currentModalQty;
-
-            const badgeContainer = document.getElementById('modal-stock-badge');
-            const inStock = product.quantity > 0;
-            badgeContainer.innerHTML = inStock 
-                ? `<span class="bg-emerald-500/95 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm"><i class="fa-solid fa-check mr-1"></i> Na zalogi: ${product.quantity} kos</span>`
-                : '<span class="bg-rose-500/95 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm"><i class="fa-solid fa-xmark mr-1"></i> Ni na zalogi</span>';
-
-            const addBtn = document.getElementById('modal-add-btn');
-            if (inStock) {
-                addBtn.disabled = false;
-                addBtn.className = "flex-grow bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white py-3.5 px-6 rounded-xl text-base font-extrabold transition shadow-lg flex items-center justify-center space-x-2";
-                addBtn.onclick = function() {
-                    addToCart(product.id, currentModalQty);
-                    closeProductModal();
-                };
-            } else {
-                addBtn.disabled = true;
-                addBtn.className = "flex-grow bg-slate-200 text-slate-400 py-3.5 px-6 rounded-xl text-base font-extrabold cursor-not-allowed flex items-center justify-center space-x-2";
-                addBtn.onclick = null;
+            if (imgEl) {
+                imgEl.src = imgs[currentModalImageIdx];
             }
 
-            document.getElementById('product-modal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
+            const hasMultiple = imgs.length > 1;
+            if (prevBtn) prevBtn.classList.toggle('hidden', !hasMultiple);
+            if (nextBtn) nextBtn.classList.toggle('hidden', !hasMultiple);
 
-            await incrementViews(product.id);
-            renderProducts();
+            if (thumbsEl) {
+                if (!hasMultiple) {
+                    thumbsEl.innerHTML = '';
+                    return;
+                }
+                thumbsEl.innerHTML = imgs.map((url, idx) => {
+                    const active = idx === currentModalImageIdx;
+                    return `
+                        <button type="button" onclick="selectModalImage(${idx})" class="w-20 h-16 rounded-xl overflow-hidden border-2 transition ${
+                            active ? 'border-teal-600 ring-2 ring-teal-500/30' : 'border-slate-200 opacity-70 hover:opacity-100'
+                        }">
+                            <img src="${url}" alt="Slika ${idx + 1}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';">
+                        </button>
+                    `;
+                }).join('');
+            }
+        }
+
+        function selectModalImage(idx) {
+            currentModalImageIdx = idx;
+            renderModalGallery();
+        }
+
+        function stepModalImage(delta) {
+            currentModalImageIdx += delta;
+            renderModalGallery();
+        }
+
+        function openProductModal(productId) {
+            const p = products.find(item => item.id == productId);
+            if (!p) return;
+
+            currentModalProductId = p.id;
+            currentModalQty = 1;
+            currentModalImages = p.images && p.images.length > 0 ? [...p.images] : [p.image || FALLBACK_IMAGE];
+            currentModalImageIdx = 0;
+
+            incrementViews(p.id);
+
+            document.getElementById('modal-category').textContent = p.category;
+            document.getElementById('modal-title-header').textContent = p.name;
+            document.getElementById('modal-title').textContent = p.name;
+            document.getElementById('modal-price').textContent = formatPrice(p.price);
+            document.getElementById('modal-desc').textContent = p.desc;
+            document.getElementById('modal-qty').textContent = currentModalQty;
+
+            const oldPriceEl = document.getElementById('modal-old-price');
+            if (oldPriceEl) {
+                if (p.oldPrice && p.oldPrice > p.price) {
+                    oldPriceEl.textContent = formatPrice(p.oldPrice);
+                    oldPriceEl.classList.remove('hidden');
+                } else {
+                    oldPriceEl.classList.add('hidden');
+                }
+            }
+
+            const promoEl = document.getElementById('modal-promo');
+            if (promoEl) {
+                if (p.promoText) {
+                    promoEl.textContent = p.promoText;
+                    promoEl.classList.remove('hidden');
+                } else {
+                    promoEl.classList.add('hidden');
+                }
+            }
+
+            const badgeEl = document.getElementById('modal-stock-badge');
+            if (badgeEl) {
+                badgeEl.innerHTML = p.quantity > 0
+                    ? `<span class="bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow"><i class="fa-solid fa-check mr-1"></i> Na zalogi: ${p.quantity}</span>`
+                    : `<span class="bg-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow"><i class="fa-solid fa-xmark mr-1"></i> Ni na zalogi</span>`;
+            }
+
+            const addBtn = document.getElementById('modal-add-btn');
+            if (addBtn) {
+                addBtn.disabled = p.quantity <= 0;
+                addBtn.onclick = () => {
+                    addToCart(p.id, currentModalQty);
+                    closeProductModal();
+                };
+            }
+
+            renderModalGallery();
+            document.getElementById('product-modal').classList.remove('hidden');
         }
 
         function closeProductModal() {
             document.getElementById('product-modal').classList.add('hidden');
-            document.body.style.overflow = '';
+            currentModalProductId = null;
         }
 
         function changeModalQty(delta) {
-            const product = products.find(p => p.id == currentModalProductId);
-            if (!product) return;
-
-            currentModalQty += delta;
-            if (currentModalQty < 1) currentModalQty = 1;
-            if (currentModalQty > product.quantity) {
-                currentModalQty = product.quantity;
-                showToast(`Na zalogi je največ ${product.quantity} kosov.`, "error");
-            }
+            const p = products.find(item => item.id == currentModalProductId);
+            const maxQty = p && p.quantity > 0 ? p.quantity : 99;
+            currentModalQty = Math.min(maxQty, Math.max(1, currentModalQty + delta));
             document.getElementById('modal-qty').textContent = currentModalQty;
         }
 
         function addToCart(productId, qty = 1) {
-            const product = products.find(p => p.id == productId);
-            if (!product) return;
-
-            const existingIndex = cart.findIndex(item => item.id == productId);
-            let currentQtyInCart = existingIndex > -1 ? cart[existingIndex].quantity : 0;
-
-            if (currentQtyInCart + qty > product.quantity) {
-                showToast(`Na voljo je le še ${product.quantity} kosov tega artikla.`, "error");
+            const p = products.find(item => item.id == productId);
+            if (!p) return;
+            if (p.quantity <= 0) {
+                showToast("Izdelek trenutno ni na zalogi.", "error");
                 return;
             }
 
-            if (existingIndex > -1) {
-                cart[existingIndex].quantity += qty;
+            const existing = cart.find(item => item.id == p.id);
+            if (existing) {
+                existing.qty = Math.min(p.quantity, existing.qty + qty);
             } else {
                 cart.push({
-                    id: product.id,
-                    name: product.name,
-                    price: product.price,
-                    image: product.image,
-                    quantity: qty
+                    id: p.id,
+                    name: p.name,
+                    price: p.price,
+                    image: p.image,
+                    qty: Math.min(p.quantity, qty)
                 });
             }
 
-            saveCart();
-            updateCartBadge();
-            showToast(`Uspešno dodano v košarico (${qty} kos).`);
+            saveAndRefreshCart();
+            showToast(`Dodano v košarico: ${p.name}`);
         }
 
-        function removeFromCart(productId) {
-            cart = cart.filter(item => item.id != productId);
-            saveCart();
-            updateCartBadge();
-            renderCartItems();
-            showToast("Artikel odstranjen iz košarice.", "error");
-        }
+        function updateCartQty(productId, delta) {
+            const idx = cart.findIndex(item => item.id == productId);
+            if (idx === -1) return;
 
-        function changeCartQty(productId, delta) {
-            const item = cart.find(i => i.id == productId);
-            const product = products.find(p => p.id == productId);
-            if (!item || !product) return;
+            const p = products.find(item => item.id == productId);
+            const maxQty = p && p.quantity > 0 ? p.quantity : 99;
+            const nextQty = cart[idx].qty + delta;
 
-            item.quantity += delta;
-            if (item.quantity < 1) {
-                removeFromCart(productId);
-                return;
-            }
-            if (item.quantity > product.quantity) {
-                item.quantity = product.quantity;
-                showToast(`Na zalogi je največ ${product.quantity} kosov.`, "error");
+            if (nextQty <= 0) {
+                cart.splice(idx, 1);
+            } else {
+                cart[idx].qty = Math.min(maxQty, nextQty);
             }
 
-            saveCart();
-            updateCartBadge();
-            renderCartItems();
+            saveAndRefreshCart();
         }
 
-        function saveCart() {
+        function saveAndRefreshCart() {
             localStorage.setItem('akvasvet_cart', JSON.stringify(cart));
+            updateCartBadge();
+            renderCart();
         }
 
         function updateCartBadge() {
-            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalSum = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
-            const badgeDesktop = document.getElementById('cart-count-badge-desktop');
-            const badgeMobile = document.getElementById('cart-count-badge-mobile');
+            const desktopBadge = document.getElementById('cart-count-badge-desktop');
+            const mobileBadge = document.getElementById('cart-count-badge-mobile');
             const mobileTotal = document.getElementById('mobile-cart-total');
 
-            if (badgeDesktop) badgeDesktop.textContent = totalCount;
-            if (badgeMobile) badgeMobile.textContent = totalCount;
-            if (mobileTotal) mobileTotal.textContent = formatPrice(totalPrice);
+            if (desktopBadge) desktopBadge.textContent = totalCount;
+            if (mobileBadge) mobileBadge.textContent = totalCount;
+            if (mobileTotal) mobileTotal.textContent = formatPrice(totalSum);
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+            if (!container || !totalEl) return;
+
+            const totalSum = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            totalEl.textContent = formatPrice(totalSum);
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-slate-400">
+                        <i class="fa-solid fa-basket-shopping text-3xl mb-2 text-slate-300"></i>
+                        <p class="text-xs font-semibold">Vaša košarica je prazna.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200 gap-3">
+                    <img src="${item.image || FALLBACK_IMAGE}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover flex-shrink-0" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';">
+                    <div class="flex-grow min-w-0">
+                        <p class="text-xs font-bold text-slate-800 truncate">${item.name}</p>
+                        <p class="text-[11px] text-teal-700 font-bold">${formatPrice(item.price * item.qty)}</p>
+                    </div>
+                    <div class="flex items-center space-x-1">
+                        <button type="button" onclick="updateCartQty(${item.id}, -1)" class="w-6 h-6 rounded bg-slate-200 hover:bg-slate-300 text-xs font-bold">-</button>
+                        <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                        <button type="button" onclick="updateCartQty(${item.id}, 1)" class="w-6 h-6 rounded bg-slate-200 hover:bg-slate-300 text-xs font-bold">+</button>
+                    </div>
+                </div>
+            `).join('');
         }
 
         function toggleCartModal() {
             const modal = document.getElementById('cart-modal');
             if (!modal) return;
-
-            if (modal.classList.contains('hidden')) {
-                modal.classList.remove('hidden');
-                document.body.style.overflow = 'hidden';
-                renderCartItems();
-            } else {
-                modal.classList.add('hidden');
-                document.body.style.overflow = '';
-            }
+            modal.classList.toggle('hidden');
+            renderCart();
         }
 
         function handleCartBackgroundClick(event) {
-            if (event.target.id === 'cart-modal') {
+            if (event.target && event.target.id === 'cart-modal') {
                 toggleCartModal();
             }
-        }
-
-        function renderCartItems() {
-            const container = document.getElementById('cart-items-container');
-            const totalPriceEl = document.getElementById('cart-total-price');
-            if (!container) return;
-
-            if (cart.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-16 text-slate-400 space-y-3">
-                        <i class="fa-solid fa-cart-shopping text-4xl text-slate-300"></i>
-                        <p class="text-xs font-semibold">Vaša košarica je prazna.</p>
-                    </div>
-                `;
-                if (totalPriceEl) totalPriceEl.textContent = '0.00 €';
-                return;
-            }
-
-            let total = 0;
-            container.innerHTML = cart.map(item => {
-                const itemTotal = item.price * item.quantity;
-                total += itemTotal;
-
-                return `
-                    <div class="flex items-center space-x-3 bg-slate-50 p-3 rounded-2xl border border-slate-200">
-                        <img src="${item.image}" alt="${item.name}" class="w-14 h-14 object-cover rounded-xl" onerror="this.src='${FALLBACK_IMAGE}'">
-                        <div class="flex-grow min-w-0">
-                            <h4 class="font-bold text-xs text-slate-800 truncate">${item.name}</h4>
-                            <span class="text-[11px] text-teal-700 font-bold">${formatPrice(item.price)} / kos</span>
-                            <div class="flex items-center space-x-2 mt-1">
-                                <button onclick="changeCartQty(${item.id}, -1)" class="w-6 h-6 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs font-bold flex items-center justify-center">-</button>
-                                <span class="text-xs font-bold text-slate-800 w-6 text-center">${item.quantity}</span>
-                                <button onclick="changeCartQty(${item.id}, 1)" class="w-6 h-6 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs font-bold flex items-center justify-center">+</button>
-                            </div>
-                        </div>
-                        <div class="text-right">
-                            <span class="block text-xs font-black text-slate-900">${formatPrice(itemTotal)}</span>
-                            <button onclick="removeFromCart(${item.id})" class="text-rose-500 hover:text-rose-700 text-xs mt-2"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            if (totalPriceEl) totalPriceEl.textContent = formatPrice(total);
         }
 
         async function submitOrder(event) {
             event.preventDefault();
             if (cart.length === 0) {
-                showToast("Košarica je prazna!", "error");
+                showToast("Košarica je prazna.", "error");
                 return;
             }
 
-            const name = document.getElementById('cust-name').value.trim();
-            const email = document.getElementById('cust-email').value.trim();
-            const phone = document.getElementById('cust-phone').value.trim();
-            const notes = document.getElementById('cust-notes').value.trim();
+            const btn = document.getElementById('submit-btn');
+            const btnText = document.getElementById('submit-btn-text');
+            if (btn) btn.disabled = true;
+            if (btnText) btnText.textContent = "Pošiljanje...";
 
-            const submitBtn = document.getElementById('submit-btn');
-            const submitBtnText = document.getElementById('submit-btn-text');
-            submitBtn.disabled = true;
-            submitBtnText.textContent = "Pošiljanje naročila...";
-
-            let cartSummary = cart.map(item => `- ${item.name} (${item.quantity}x) = ${(item.price * item.quantity).toFixed(2)} €`).join('\n');
-            let totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0).toFixed(2);
-
-            const formData = {
+            const payload = {
                 access_key: WEB3FORMS_KEY,
-                subject: `Novo naročilo: ${name} (${totalPrice} €)`,
-                from_name: "AkvarijskiSvet Spletna Trgovina",
-                name: name,
-                email: email,
-                phone: phone,
-                message: `Podatki kupca:\nIme: ${name}\nE-pošta: ${email}\nTelefon: ${phone}\nOpombe: ${notes}\n\nNaročeni artikli:\n${cartSummary}\n\nSkupaj za plačilo: ${totalPrice} €`
+                subject: "Novo naročilo - AkvarijskiSvet",
+                ime_in_priimek: document.getElementById('cust-name').value.trim(),
+                email: document.getElementById('cust-email').value.trim(),
+                telefon: document.getElementById('cust-phone').value.trim(),
+                opombe: document.getElementById('cust-notes').value.trim(),
+                skupaj: document.getElementById('cart-total-price').textContent,
+                izdelki: cart.map(i => `${i.name} (${i.qty}x) - ${formatPrice(i.price * i.qty)}`).join('\n')
             };
 
             try {
-                const response = await fetch("https://api.web3forms.com/submit", {
+                const res = await fetch("https://api.web3forms.com/submit", {
                     method: "POST",
                     headers: { "Content-Type": "application/json", "Accept": "application/json" },
-                    body: JSON.stringify(formData)
+                    body: JSON.stringify(payload)
                 });
-                const result = await response.json();
+                const result = await res.json();
+                if (!result.success) throw new Error(result.message || "Napaka pri pošiljanju");
 
-                if (result.success) {
-                    showToast("Naročilo je bilo uspešno oddano!");
-                    
-                    if (supabaseClient) {
-                        for (const item of cart) {
-                            const prod = products.find(p => p.id == item.id);
-                            if (prod) {
-                                const newStock = Math.max(0, prod.quantity - item.quantity);
-                                await supabaseClient.from('products').update({ quantity: newStock }).eq('id', item.id);
-                            }
-                        }
-                    }
-
-                    cart = [];
-                    saveCart();
-                    updateCartBadge();
-                    toggleCartModal();
-                    document.getElementById('order-form').reset();
-                    fetchProductsFromSupabase();
-                } else {
-                    throw new Error(result.message || "Napaka pri pošiljanju");
-                }
+                cart = [];
+                saveAndRefreshCart();
+                document.getElementById('order-form').reset();
+                toggleCartModal();
+                showToast("Naročilo je bilo uspešno oddano!");
             } catch (err) {
                 console.error(err);
-                showToast("Prišlo je do napake pri oddaji naročila. Poskusite znova.", "error");
+                showToast("Prišlo je do napake pri oddaji naročila.", "error");
             } finally {
-                submitBtn.disabled = false;
-                submitBtnText.textContent = "Oddaj naročilo";
+                if (btn) btn.disabled = false;
+                if (btnText) btnText.textContent = "Oddaj naročilo";
             }
         }
     </script>
